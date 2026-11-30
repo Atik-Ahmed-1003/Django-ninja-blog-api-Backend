@@ -7,7 +7,7 @@ from ninja.security import HttpBearer
 class AuthBearer(HttpBearer):
     def authenticate(self, request, token):
         try:
-            data = signing.loads(token, salt="blog-token", max_age=10)
+            data = signing.loads(token, salt="blog-token", max_age=60 * 60 * 24)  
             return User.objects.get(id=data["user_id"])
         except (signing.BadSignature, User.DoesNotExist):
             return None
